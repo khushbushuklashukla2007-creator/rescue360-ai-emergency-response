@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI First-Aid Assistant — RESCUE360</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'night-navy': '#07142B',
+        'raised-surface': '#10233F',
+        'elevated-sheet': '#19325A',
+        'beacon-white': '#F7F9FC',
+        'mist': '#AFC0D9',
+        'rescue-red': '#FF3B47',
+        'on-rescue-red': '#07142B',
+        'rescue-red-tint': '#2E1428',
+        'safe-teal': '#27D3B5',
+        'on-safe-teal': '#07142B',
+        'safe-teal-tint': '#0D2F3B',
+        'warning-amber': '#FFB547',
+        'on-warning-amber': '#07142B',
+        'warning-amber-tint': '#2C261F',
+        'surface': '#07142B',
+        'on-surface': '#F7F9FC',
+        'surface-container': '#10233F',
+        'surface-container-high': '#19325A',
+        'on-surface-variant': '#AFC0D9',
+        'primary': '#27D3B5',
+        'on-primary': '#07142B',
+        'secondary': '#19325A',
+        'on-secondary': '#F7F9FC',
+        'error': '#FF3B47',
+        'on-error': '#07142B',
+        'success': '#27D3B5',
+        'on-success': '#07142B',
+        'warning': '#FFB547',
+        'on-warning': '#07142B',
+        'outline': '#2B4670',
+        'outline-variant': '#1B3154',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'title': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'body': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'label': ['"Atkinson Hyperlegible"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'beacon-hold': '1800ms',
+        'beacon-pulse': '1600ms',
+        'sheet-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'beacon-hold': '0ms',
+        'beacon-pulse': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'beacon-hold': 'linear',
+        'beacon-pulse': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-night-navy text-beacon-white font-body antialiased selection:bg-safe-teal selection:text-on-safe-teal">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col justify-between bg-night-navy" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-10 h-10 rounded-DEFAULT bg-safe-teal-tint text-safe-teal border border-outline-variant inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">medical_information</span>
+        </span>
+        <div>
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-beacon-white">AI First-Aid</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-safe-teal block">Source-grounded guidance</span>
+        </div>
+      </div>
+
+      <!-- Direct 112 Always Accessible -->
+      <a href="tel:112" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="min-h-[48px] px-gutter-lg rounded-full bg-rescue-red text-on-rescue-red font-label text-label-md inline-flex items-center gap-gutter-xs shrink-0 transition-transform duration-state-change ease-state-change hover:opacity-95 active:scale-95">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+        <span data-design-text-token="label-md">Call 112</span>
+      </a>
+    </header>
+
+    <!-- Main Chat Area -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col justify-between gap-gutter-md">
+
+      <!-- Safety Notice -->
+      <div class="bg-raised-surface rounded-md px-gutter-md py-gutter-sm border border-outline-variant flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-warning-amber text-title-lg shrink-0" aria-hidden="true">verified_user</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-mist">
+          Steps come only from approved first-aid manuals. Not a diagnosis.
+        </p>
+      </div>
+
+      <!-- Chat Thread -->
+      <div id="chat-thread" class="flex-1 flex flex-col gap-gutter-md" aria-live="polite">
+
+        <!-- User Message -->
+        <div class="flex justify-end">
+          <div class="max-w-[85%] bg-elevated-sheet text-beacon-white rounded-lg rounded-br-sm px-gutter-lg py-gutter-md border border-outline">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-beacon-white">
+              Heavy bleeding from a leg wound after a road fall. What should I do right now?
+            </p>
+          </div>
+        </div>
+
+        <!-- Assistant Source-Grounded Response -->
+        <article class="max-w-[92%] bg-raised-surface rounded-lg rounded-bl-sm p-gutter-lg border border-outline-variant flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-safe-teal inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">shield</span>
+              First-Aid Steps
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-mist tabular-nums">20:50</span>
+          </header>
+
+          <ol class="flex flex-col gap-gutter-sm list-decimal list-inside">
+            <li data-design-text-token="body-md" class="font-body text-body-md text-beacon-white">
+              Apply firm, steady direct pressure on the wound using a clean cloth or sterile pad.
+            </li>
+            <li data-design-text-token="body-md" class="font-body text-body-md text-beacon-white">
+              Keep the person lying flat and calm. Do not remove soaked cloth—layer a fresh cloth on top.
+            </li>
+            <li data-design-text-token="body-md" class="font-body text-body-md text-beacon-white">
+              Do not probe the wound or remove any embedded object.
+            </li>
+          </ol>
+
+          <!-- Life-Threatening Escalation Notice -->
+          <div class="bg-rescue-red-tint rounded-DEFAULT p-gutter-md border border-outline-variant flex items-start gap-gutter-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-rescue-red mt-1.5 shrink-0" aria-hidden="true"></span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-beacon-white">
+              Call 112 immediately if bleeding soaks through pads, spurts, or the person feels dizzy or faint.
+            </p>
+          </div>
+
+          <!-- Verified Source Citation -->
+          <footer class="pt-gutter-xs border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-safe-teal">
+              Source: Indian Red Cross · Trauma Care v2.4
+            </span>
+          </footer>
+        </article>
+      </div>
+
+      <!-- Quick Symptom Chips -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-mist">Quick topics</span>
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+          <button type="button" data-prompt="Someone has sudden chest pain and shortness of breath." class="quick-topic min-h-[48px] px-gutter-md rounded-full bg-raised-surface text-beacon-white border border-outline-variant font-label text-label-sm shrink-0 hover:bg-elevated-sheet">
+            <span data-design-text-token="label-sm">Chest pain</span>
+          </button>
+          <button type="button" data-prompt="How do I treat a minor thermal burn?" class="quick-topic min-h-[48px] px-gutter-md rounded-full bg-raised-surface text-beacon-white border border-outline-variant font-label text-label-sm shrink-0 hover:bg-elevated-sheet">
+            <span data-design-text-token="label-sm">Burns</span>
+          </button>
+          <button type="button" data-prompt="Someone is choking and cannot cough." class="quick-topic min-h-[48px] px-gutter-md rounded-full bg-raised-surface text-beacon-white border border-outline-variant font-label text-label-sm shrink-0 hover:bg-elevated-sheet">
+            <span data-design-text-token="label-sm">Choking</span>
+          </button>
+          <button type="button" data-prompt="Person is unresponsive but breathing." class="quick-topic min-h-[48px] px-gutter-md rounded-full bg-raised-surface text-beacon-white border border-outline-variant font-label text-label-sm shrink-0 hover:bg-elevated-sheet">
+            <span data-design-text-token="label-sm">Unresponsive</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Message Composer -->
+      <form id="chat-form" class="flex items-center gap-gutter-sm">
+        <label for="chat-input" class="sr-only">Describe the emergency symptom</label>
+        <input id="chat-input" type="text" placeholder="Ask about bleeding, burns, choking..." class="flex-1 min-h-[48px] px-gutter-lg rounded-full bg-raised-surface text-beacon-white placeholder:text-mist border border-outline font-body text-body-md focus:border-safe-teal focus:ring-0">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="submit" aria-label="Send first-aid question" class="w-12 h-12 rounded-full bg-safe-teal text-on-safe-teal inline-flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change hover:opacity-90 active:scale-95">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </main>
+
+    <!-- Bottom Navigation Shell (verbatim parity) -->
+    <nav aria-label="Primary navigation" class="bg-raised-surface border-t border-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-4 gap-gutter-xs">
+      <a href="#sos" class="min-h-[52px] rounded-DEFAULT flex flex-col items-center justify-center gap-gutter-xs text-mist hover:text-beacon-white">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">emergency_share</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">SOS</span>
+      </a>
+      <a href="#map" class="min-h-[52px] rounded-DEFAULT flex flex-col items-center justify-center gap-gutter-xs text-mist hover:text-beacon-white">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">map</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Live Map</span>
+      </a>
+      <a href="#first-aid" aria-current="page" class="min-h-[52px] rounded-DEFAULT flex flex-col items-center justify-center gap-gutter-xs text-safe-teal">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">health_and_safety</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">First-Aid</span>
+      </a>
+      <a href="#family" class="min-h-[52px] rounded-DEFAULT flex flex-col items-center justify-center gap-gutter-xs text-mist hover:text-beacon-white">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Family</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('chat-form');
+      var input = document.getElementById('chat-input');
+      var thread = document.getElementById('chat-thread');
+
+      var responses = {
+        chest: {
+          steps: [
+            'Help the person sit upright in a comfortable resting position.',
+            'Loosen any tight clothing around the neck or chest.',
+            'Stay with them and monitor breathing until help arrives.'
+          ],
+          warning: 'Chest pain with sweating, nausea, or breathlessness can be life-threatening. Call 112 immediately.',
+          source: 'Source: St John Ambulance · Cardiac Care v3.1'
+        },
+        burn: {
+          steps: [
+            'Cool the burn under cool (not ice-cold) running water for 20 minutes.',
+            'Remove rings or watches near the area before swelling starts.',
+            'Cover loosely with clean non-fluffy cling wrap or sterile dressing.'
+          ],
+          warning: 'Call 112 for large, deep, facial, or electrical burns.',
+          source: 'Source: Indian Red Cross · Burn Care v2.4'
+        },
+        choking: {
+          steps: [
+            'Ask if they can speak or cough. Encourage coughing if partial.',
+            'If unable to breathe, give up to 5 firm back blows between shoulder blades.',
+            'Follow with up to 5 abdominal thrusts if airway remains blocked.'
+          ],
+          warning: 'Call 112 immediately if the person becomes unresponsive.',
+          source: 'Source: St John Ambulance · Airway Guide v3.1'
+        },
+        fallback: {
+          steps: [
+            'Approved sources do not have specific steps for that exact query.',
+            'Keep the person calm, safe from traffic or hazards, and monitor breathing.'
+          ],
+          warning: 'When uncertain or if symptoms worsen, call 112 directly.',
+          source: 'Source: Verified Knowledge Base · Safety Protocol'
+        }
+      };
+
+      function pickResponse(text) {
+        var lower = text.toLowerCase();
+        if (lower.indexOf('chest') !== -1 || lower.indexOf('heart') !== -1) return responses.chest;
+        if (lower.indexOf('burn') !== -1) return responses.burn;
+        if (lower.indexOf('chok') !== -1) return responses.choking;
+        return responses.fallback;
+      }
+
+      function appendMessage(text) {
+        if (!text.trim()) return;
+        var userWrap = document.createElement('div');
+        userWrap.className = 'flex justify-end';
+        userWrap.innerHTML = '<div class="max-w-[85%] bg-elevated-sheet text-beacon-white rounded-lg rounded-br-sm px-gutter-lg py-gutter-md border border-outline"><p class="font-body text-body-md text-beacon-white"></p></div>';
+        userWrap.querySelector('p').textContent = text;
+        thread.appendChild(userWrap);
+
+        var data = pickResponse(text);
+        var botCard = document.createElement('article');
+        botCard.className = 'max-w-[92%] bg-raised-surface rounded-lg rounded-bl-sm p-gutter-lg border border-outline-variant flex flex-col gap-gutter-md';
+        var stepsHtml = data.steps.map(function (s) {
+          return '<li class="font-body text-body-md text-beacon-white">' + s + '</li>';
+        }).join('');
+
+        botCard.innerHTML =
+          '<header class="flex items-center justify-between gap-gutter-sm">' +
+            '<span class="font-label text-label-md text-safe-teal inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">shield</span>First-Aid Steps</span>' +
+            '<span class="font-label text-label-sm text-mist tabular-nums">Just now</span>' +
+          '</header>' +
+          '<ol class="flex flex-col gap-gutter-sm list-decimal list-inside">' + stepsHtml + '</ol>' +
+          '<div class="bg-rescue-red-tint rounded-DEFAULT p-gutter-md border border-outline-variant flex items-start gap-gutter-sm">' +
+            '<span class="w-2.5 h-2.5 rounded-full bg-rescue-red mt-1.5 shrink-0" aria-hidden="true"></span>' +
+            '<p class="font-body text-body-sm text-beacon-white">' + data.warning + '</p>' +
+          '</div>' +
+          '<footer class="pt-gutter-xs border-t border-outline-variant">' +
+            '<span class="font-label text-label-sm text-safe-teal">' + data.source + '</span>' +
+          '</footer>';
+
+        thread.appendChild(botCard);
+        input.value = '';
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        appendMessage(input.value);
+      });
+
+      document.querySelectorAll('.quick-topic').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          appendMessage(chip.getAttribute('data-prompt') || '');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

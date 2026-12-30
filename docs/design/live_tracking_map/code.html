@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Tracking Map — RESCUE360</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'night-navy': '#07142B',
+        'raised-surface': '#10233F',
+        'elevated-sheet': '#19325A',
+        'beacon-white': '#F7F9FC',
+        'mist': '#AFC0D9',
+        'rescue-red': '#FF3B47',
+        'on-rescue-red': '#07142B',
+        'rescue-red-tint': '#2E1428',
+        'safe-teal': '#27D3B5',
+        'on-safe-teal': '#07142B',
+        'safe-teal-tint': '#0D2F3B',
+        'warning-amber': '#FFB547',
+        'on-warning-amber': '#07142B',
+        'warning-amber-tint': '#2C261F',
+        'surface': '#07142B',
+        'on-surface': '#F7F9FC',
+        'surface-container': '#10233F',
+        'surface-container-high': '#19325A',
+        'on-surface-variant': '#AFC0D9',
+        'primary': '#27D3B5',
+        'on-primary': '#07142B',
+        'secondary': '#19325A',
+        'on-secondary': '#F7F9FC',
+        'error': '#FF3B47',
+        'on-error': '#07142B',
+        'success': '#27D3B5',
+        'on-success': '#07142B',
+        'warning': '#FFB547',
+        'on-warning': '#07142B',
+        'outline': '#2B4670',
+        'outline-variant': '#1B3154',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'title': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'body': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'label': ['"Atkinson Hyperlegible"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'beacon-hold': '1800ms',
+        'beacon-pulse': '1600ms',
+        'sheet-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'beacon-hold': '0ms',
+        'beacon-pulse': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'beacon-hold': 'linear',
+        'beacon-pulse': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes mapBeaconPulse {
+      0% { transform: scale(0.85); opacity: 0.8; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .map-ring-pulse {
+      animation: mapBeaconPulse 1.6s cubic-bezier(0.2, 0, 0, 1) infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .map-ring-pulse { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-night-navy text-beacon-white font-body antialiased selection:bg-safe-teal selection:text-on-safe-teal">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col justify-between bg-night-navy" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Floating Status Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div>
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-beacon-white">Live Tracking</h1>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-mist tabular-nums block">Incident #R360-8492 · WebSocket Live</span>
+      </div>
+
+      <button id="simulate-arrival-btn" type="button" class="min-h-[48px] px-gutter-md rounded-full bg-raised-surface text-safe-teal border border-outline font-label text-label-sm inline-flex items-center gap-gutter-xs">
+        <span class="w-2 h-2 rounded-full bg-safe-teal" aria-hidden="true"></span>
+        <span id="sim-label" data-design-text-token="label-sm">Simulate Arrival</span>
+      </button>
+    </header>
+
+    <!-- Dark Custom Map Viewport -->
+    <main class="flex-1 flex flex-col justify-between px-page-margin pb-gutter-md gap-gutter-md">
+      <div class="relative flex-1 min-h-[320px] rounded-xl bg-raised-surface border border-outline-variant overflow-hidden">
+        <!-- Dark Custom Vector Street Grid -->
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 360 340" preserveAspectRatio="xMidYMid slice" aria-label="Dark emergency tracking map showing victim beacon and responder route">
+          <rect width="360" height="340" fill="#07142B"></rect>
+          <!-- City Blocks -->
+          <rect x="20" y="20" width="90" height="70" rx="8" fill="#10233F"></rect>
+          <rect x="135" y="20" width="105" height="70" rx="8" fill="#10233F"></rect>
+          <rect x="265" y="20" width="75" height="70" rx="8" fill="#10233F"></rect>
+          <rect x="20" y="115" width="90" height="95" rx="8" fill="#10233F"></rect>
+          <rect x="135" y="115" width="105" height="95" rx="8" fill="#10233F"></rect>
+          <rect x="265" y="115" width="75" height="95" rx="8" fill="#10233F"></rect>
+          <rect x="20" y="235" width="90" height="85" rx="8" fill="#10233F"></rect>
+          <rect x="135" y="235" width="105" height="85" rx="8" fill="#10233F"></rect>
+          <rect x="265" y="235" width="75" height="85" rx="8" fill="#10233F"></rect>
+
+          <!-- Clear Roads -->
+          <path d="M0 102 H360 M0 222 H360 M122 0 V340 M252 0 V340" stroke="#19325A" stroke-width="10"></path>
+          <path d="M0 102 H360 M0 222 H360 M122 0 V340 M252 0 V340" stroke="#2B4670" stroke-width="1.5"></path>
+
+          <!-- Active Responder Route -->
+          <path id="route-path" d="M252 60 L252 222 L122 222" fill="none" stroke="#27D3B5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"></path>
+
+          <!-- Victim Three-Ring Beacon -->
+          <g id="victim-beacon" transform="translate(122, 222)">
+            <circle id="victim-ring-pulse" cx="0" cy="0" r="26" fill="none" stroke="#FF3B47" stroke-width="2" class="map-ring-pulse"></circle>
+            <circle id="victim-ring-mid" cx="0" cy="0" r="18" fill="#2E1428" stroke="#FF3B47" stroke-width="2"></circle>
+            <circle id="victim-ring-core" cx="0" cy="0" r="9" fill="#FF3B47"></circle>
+          </g>
+
+          <!-- Responder Unit Marker -->
+          <g id="responder-marker" transform="translate(252, 60)">
+            <circle cx="0" cy="0" r="14" fill="#0D2F3B" stroke="#27D3B5" stroke-width="2.5"></circle>
+            <circle cx="0" cy="0" r="5" fill="#27D3B5"></circle>
+          </g>
+        </svg>
+
+        <!-- Map Legend Pill -->
+        <div class="absolute top-gutter-md left-gutter-md px-gutter-md py-gutter-xs rounded-full bg-elevated-sheet border border-outline flex items-center gap-gutter-sm">
+          <span id="legend-dot" class="w-2.5 h-2.5 rounded-full bg-rescue-red" aria-hidden="true"></span>
+          <span id="legend-text" data-design-text-token="label-sm" class="font-label text-label-sm text-beacon-white">MG Road · 1.4 km away</span>
+        </div>
+
+        <!-- Recenter Map Icon Button -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Recenter map on your location" class="absolute bottom-gutter-md right-gutter-md w-12 h-12 rounded-full bg-elevated-sheet text-beacon-white border border-outline inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">my_location</span>
+        </button>
+      </div>
+
+      <!-- Elevated Responder Bottom Sheet -->
+      <section aria-label="Responder arrival status" class="bg-elevated-sheet rounded-xl p-gutter-lg border border-outline flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-12 h-12 rounded-full bg-safe-teal-tint text-safe-teal border border-outline-variant inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+            </span>
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-beacon-white">Dr. Vikram Nair</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-mist">Unit KA-04 · Ambulance</p>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <span id="eta-value" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-safe-teal tabular-nums leading-none block">4 min</span>
+            <span id="eta-status" data-design-text-token="label-sm" class="font-label text-label-sm text-mist">En Route</span>
+          </div>
+        </div>
+
+        <!-- Compact 4-Step Status Timeline -->
+        <div class="grid grid-cols-4 gap-gutter-xs pt-gutter-xs border-t border-outline">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="h-1.5 rounded-full bg-safe-teal"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-beacon-white">Sent</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="h-1.5 rounded-full bg-safe-teal"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-beacon-white">Accepted</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="h-1.5 rounded-full bg-safe-teal"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-safe-teal">En Route</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="arrived-bar" class="h-1.5 rounded-full bg-raised-surface"></span>
+            <span id="arrived-label" data-design-text-token="label-sm" class="font-label text-label-sm text-mist">Arrived</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="tel:112" class="min-h-[48px] px-gutter-md rounded-full bg-rescue-red text-on-rescue-red font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+            <span data-design-text-token="label-md">Call 112</span>
+          </a>
+          <button type="button" class="min-h-[48px] px-gutter-md rounded-full bg-raised-surface text-beacon-white border border-outline font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">share_location</span>
+            <span data-design-text-token="label-md">Share ETA</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Shell (verbatim parity) -->
+    <nav aria-label="Primary navigation" class="bg-raised-surface border-t border-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-4 gap-gutter-xs">
+      <a href="#sos" class="min-h-[52px] rounded-DEFAULT flex flex-col items-center justify-center gap-gutter-xs text-mist hover:text-beacon-white">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">emergency_share</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">SOS</span>
+      </a>
+      <a href="#map" aria-current="page" class="min-h-[52px] rounded-DEFAULT flex flex-col items-center justify-center gap-gutter-xs text-safe-teal">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">map</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Live Map</span>
+      </a>
+      <a href="#first-aid" class="min-h-[52px] rounded-DEFAULT flex flex-col items-center justify-center gap-gutter-xs text-mist hover:text-beacon-white">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">health_and_safety</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">First-Aid</span>
+      </a>
+      <a href="#family" class="min-h-[52px] rounded-DEFAULT flex flex-col items-center justify-center gap-gutter-xs text-mist hover:text-beacon-white">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Family</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('simulate-arrival-btn');
+      var arrived = false;
+      btn.addEventListener('click', function () {
+        arrived = !arrived;
+        var ringPulse = document.getElementById('victim-ring-pulse');
+        var ringMid = document.getElementById('victim-ring-mid');
+        var ringCore = document.getElementById('victim-ring-core');
+        var responder = document.getElementById('responder-marker');
+        var etaVal = document.getElementById('eta-value');
+        var etaStatus = document.getElementById('eta-status');
+        var arrivedBar = document.getElementById('arrived-bar');
+        var arrivedLabel = document.getElementById('arrived-label');
+        var legendDot = document.getElementById('legend-dot');
+        var legendText = document.getElementById('legend-text');
+        var simLabel = document.getElementById('sim-label');
+
+        if (arrived) {
+          ringPulse.setAttribute('stroke', '#27D3B5');
+          ringMid.setAttribute('stroke', '#27D3B5');
+          ringMid.setAttribute('fill', '#0D2F3B');
+          ringCore.setAttribute('fill', '#27D3B5');
+          responder.setAttribute('transform', 'translate(148, 222)');
+          etaVal.textContent = 'Here';
+          etaStatus.textContent = 'Arrived';
+          arrivedBar.classList.remove('bg-raised-surface');
+          arrivedBar.classList.add('bg-safe-teal');
+          arrivedLabel.classList.remove('text-mist');
+          arrivedLabel.classList.add('text-safe-teal');
+          legendDot.classList.remove('bg-rescue-red');
+          legendDot.classList.add('bg-safe-teal');
+          legendText.textContent = 'Responder Arrived';
+          simLabel.textContent = 'Reset En Route';
+        } else {
+          ringPulse.setAttribute('stroke', '#FF3B47');
+          ringMid.setAttribute('stroke', '#FF3B47');
+          ringMid.setAttribute('fill', '#2E1428');
+          ringCore.setAttribute('fill', '#FF3B47');
+          responder.setAttribute('transform', 'translate(252, 60)');
+          etaVal.textContent = '4 min';
+          etaStatus.textContent = 'En Route';
+          arrivedBar.classList.remove('bg-safe-teal');
+          arrivedBar.classList.add('bg-raised-surface');
+          arrivedLabel.classList.remove('text-safe-teal');
+          arrivedLabel.classList.add('text-mist');
+          legendDot.classList.remove('bg-safe-teal');
+          legendDot.classList.add('bg-rescue-red');
+          legendText.textContent = 'MG Road · 1.4 km away';
+          simLabel.textContent = 'Simulate Arrival';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
