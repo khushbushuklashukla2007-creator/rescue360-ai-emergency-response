@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Role Selection — RESCUE360</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'night-navy': '#07142B',
+        'raised-surface': '#10233F',
+        'elevated-sheet': '#19325A',
+        'beacon-white': '#F7F9FC',
+        'mist': '#AFC0D9',
+        'rescue-red': '#FF3B47',
+        'on-rescue-red': '#07142B',
+        'rescue-red-tint': '#2E1428',
+        'safe-teal': '#27D3B5',
+        'on-safe-teal': '#07142B',
+        'safe-teal-tint': '#0D2F3B',
+        'warning-amber': '#FFB547',
+        'on-warning-amber': '#07142B',
+        'warning-amber-tint': '#2C261F',
+        'surface': '#07142B',
+        'on-surface': '#F7F9FC',
+        'surface-container': '#10233F',
+        'surface-container-high': '#19325A',
+        'on-surface-variant': '#AFC0D9',
+        'primary': '#27D3B5',
+        'on-primary': '#07142B',
+        'secondary': '#19325A',
+        'on-secondary': '#F7F9FC',
+        'error': '#FF3B47',
+        'on-error': '#07142B',
+        'success': '#27D3B5',
+        'on-success': '#07142B',
+        'warning': '#FFB547',
+        'on-warning': '#07142B',
+        'outline': '#2B4670',
+        'outline-variant': '#1B3154',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'title': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'body': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'label': ['"Atkinson Hyperlegible"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'beacon-hold': '1800ms',
+        'beacon-pulse': '1600ms',
+        'sheet-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'beacon-hold': '0ms',
+        'beacon-pulse': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'beacon-hold': 'linear',
+        'beacon-pulse': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-night-navy text-beacon-white font-body antialiased selection:bg-safe-teal selection:text-on-safe-teal">
+  <div class="min-h-[884px] max-w-md mx-auto px-page-margin py-gutter-xl flex flex-col justify-between bg-night-navy" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Brand Beacon Header -->
+    <header class="pt-gutter-lg flex flex-col items-center text-center gap-gutter-md">
+      <div class="relative w-24 h-24 flex items-center justify-center">
+        <span class="absolute w-24 h-24 rounded-full border border-outline" aria-hidden="true"></span>
+        <span class="absolute w-16 h-16 rounded-full bg-rescue-red-tint border border-rescue-red" aria-hidden="true"></span>
+        <span class="w-9 h-9 rounded-full bg-rescue-red inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-rescue-red text-title-lg" aria-hidden="true">emergency_share</span>
+        </span>
+      </div>
+      <div class="space-y-gutter-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-beacon-white tracking-tight">RESCUE360</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-mist">Every Second Matters. Every Life Counts.</p>
+      </div>
+    </header>
+
+    <!-- Role Selection Cards -->
+    <main class="flex-1 py-gutter-xl flex flex-col justify-center gap-gutter-md">
+      <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-beacon-white">Choose your role</h2>
+
+      <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Select user role">
+        <!-- Victim -->
+        <button type="button" role="radio" aria-checked="true" class="role-card text-left bg-elevated-sheet rounded-lg p-gutter-lg border border-safe-teal flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-12 h-12 rounded-DEFAULT bg-rescue-red-tint text-beacon-white inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sos</span>
+            </span>
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-beacon-white">Citizen / Victim</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-mist">Trigger SOS, call 112, and track help live</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-safe-teal text-title-lg" aria-hidden="true">check_circle</span>
+        </button>
+
+        <!-- Responder -->
+        <button type="button" role="radio" aria-checked="false" class="role-card text-left bg-raised-surface rounded-lg p-gutter-lg border border-outline-variant flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-elevated-sheet">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-12 h-12 rounded-DEFAULT bg-safe-teal-tint text-safe-teal inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+            </span>
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-beacon-white">Verified Responder</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-mist">Accept alerts, navigate, and update rescue status</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-mist text-title-lg" aria-hidden="true">radio_button_unchecked</span>
+        </button>
+
+        <!-- Admin -->
+        <button type="button" role="radio" aria-checked="false" class="role-card text-left bg-raised-surface rounded-lg p-gutter-lg border border-outline-variant flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-elevated-sheet">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-12 h-12 rounded-DEFAULT bg-warning-amber-tint text-warning-amber inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+            </span>
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-beacon-white">Command Admin</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-mist">Monitor incidents, verify units, and audit logs</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-mist text-title-lg" aria-hidden="true">radio_button_unchecked</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Primary CTA + Direct 112 -->
+    <footer class="flex flex-col gap-gutter-sm">
+      <button type="button" class="w-full min-h-[52px] px-gutter-xl rounded-full bg-safe-teal text-on-safe-teal font-label text-label-lg inline-flex items-center justify-center">
+        <span data-design-text-token="label-lg">Continue</span>
+      </button>
+      <a href="tel:112" class="w-full min-h-[48px] px-gutter-xl rounded-full bg-raised-surface text-beacon-white border border-outline-variant font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-rescue-red text-title-lg" aria-hidden="true">call</span>
+        <span data-design-text-token="label-md">Emergency? Call 112 without signing in</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var cards = document.querySelectorAll('.role-card');
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          cards.forEach(function (c) {
+            c.setAttribute('aria-checked', 'false');
+            c.classList.remove('bg-elevated-sheet', 'border-safe-teal');
+            c.classList.add('bg-raised-surface', 'border-outline-variant');
+            var check = c.querySelectorAll('.material-symbols-outlined')[1];
+            if (check) {
+              check.textContent = 'radio_button_unchecked';
+              check.classList.remove('text-safe-teal');
+              check.classList.add('text-mist');
+            }
+          });
+          card.setAttribute('aria-checked', 'true');
+          card.classList.remove('bg-raised-surface', 'border-outline-variant');
+          card.classList.add('bg-elevated-sheet', 'border-safe-teal');
+          var activeCheck = card.querySelectorAll('.material-symbols-outlined')[1];
+          if (activeCheck) {
+            activeCheck.textContent = 'check_circle';
+            activeCheck.classList.remove('text-mist');
+            activeCheck.classList.add('text-safe-teal');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

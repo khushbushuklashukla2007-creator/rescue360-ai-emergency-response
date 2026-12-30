@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Incident Detail — RESCUE360</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'night-navy': '#07142B',
+        'raised-surface': '#10233F',
+        'elevated-sheet': '#19325A',
+        'beacon-white': '#F7F9FC',
+        'mist': '#AFC0D9',
+        'rescue-red': '#FF3B47',
+        'on-rescue-red': '#07142B',
+        'rescue-red-tint': '#2E1428',
+        'safe-teal': '#27D3B5',
+        'on-safe-teal': '#07142B',
+        'safe-teal-tint': '#0D2F3B',
+        'warning-amber': '#FFB547',
+        'on-warning-amber': '#07142B',
+        'warning-amber-tint': '#2C261F',
+        'surface': '#07142B',
+        'on-surface': '#F7F9FC',
+        'surface-container': '#10233F',
+        'surface-container-high': '#19325A',
+        'on-surface-variant': '#AFC0D9',
+        'primary': '#27D3B5',
+        'on-primary': '#07142B',
+        'secondary': '#19325A',
+        'on-secondary': '#F7F9FC',
+        'error': '#FF3B47',
+        'on-error': '#07142B',
+        'success': '#27D3B5',
+        'on-success': '#07142B',
+        'warning': '#FFB547',
+        'on-warning': '#07142B',
+        'outline': '#2B4670',
+        'outline-variant': '#1B3154',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'title': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'body': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'label': ['"Atkinson Hyperlegible"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'beacon-hold': '1800ms',
+        'beacon-pulse': '1600ms',
+        'sheet-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'beacon-hold': '0ms',
+        'beacon-pulse': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'beacon-hold': 'linear',
+        'beacon-pulse': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-night-navy text-beacon-white font-body antialiased selection:bg-safe-teal selection:text-on-safe-teal">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col justify-between bg-night-navy" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-icon -->
+        <a href="#sos" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to SOS Beacon" class="w-12 h-12 rounded-full bg-raised-surface text-beacon-white border border-outline-variant inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change hover:bg-elevated-sheet focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-safe-teal">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-beacon-white tabular-nums">Incident #R360-8492</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-mist tabular-nums block">Triggered 20:49 IST</span>
+        </div>
+      </div>
+
+      <!-- COMPONENT: badge-error -->
+      <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="px-gutter-md py-gutter-xs rounded-full bg-rescue-red-tint text-rescue-red border border-outline-variant font-label text-label-sm inline-flex items-center gap-gutter-xs shrink-0">
+        <span class="w-2 h-2 rounded-full bg-rescue-red" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm">SOS Active</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pb-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Assigned Responder & ETA Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-elevated-sheet rounded-lg p-gutter-lg border border-outline flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-12 h-12 rounded-full bg-safe-teal-tint text-safe-teal border border-outline-variant inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+            </span>
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-beacon-white">Unit KA-04 · Ambulance</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-mist">Dr. Vikram Nair · 1.4 km away</p>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-safe-teal tabular-nums leading-none block">4 min</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-mist">ETA</span>
+          </div>
+        </header>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-mist text-pretty">
+          En route via MG Road. Your live GPS coordinates are streaming to the responder unit.
+        </p>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] px-gutter-xl py-gutter-md rounded-full bg-safe-teal text-on-safe-teal font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-safe-teal">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">map</span>
+          <span data-design-text-token="label-lg">Open Live Map</span>
+        </button>
+      </article>
+
+      <!-- Rescue Status Timeline -->
+      <section aria-label="Rescue status timeline" class="bg-raised-surface rounded-lg p-gutter-lg border border-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-beacon-white">Rescue Timeline</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-safe-teal">En Route</span>
+        </div>
+
+        <ol class="flex flex-col gap-gutter-md">
+          <li class="flex items-start justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-6 h-6 rounded-full bg-safe-teal-tint text-safe-teal inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+              </span>
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-beacon-white">SOS Signal Sent</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-mist">3 family contacts notified</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-mist tabular-nums">20:49</span>
+          </li>
+
+          <li class="flex items-start justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-6 h-6 rounded-full bg-safe-teal-tint text-safe-teal inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+              </span>
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-beacon-white">Responder Accepted</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-mist">Unit KA-04 assigned</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-mist tabular-nums">20:50</span>
+          </li>
+
+          <li class="flex items-start justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-6 h-6 rounded-full bg-safe-teal text-on-safe-teal inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">navigation</span>
+              </span>
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-safe-teal">En Route to Location</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-mist">Live WebSocket tracking active</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-safe-teal tabular-nums">Now</span>
+          </li>
+
+          <li class="flex items-start justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-6 h-6 rounded-full bg-elevated-sheet border border-outline inline-flex items-center justify-center shrink-0"></span>
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-mist">Arrived at Scene</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-mist tabular-nums">~20:55</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Incident Classification & Location Metadata -->
+      <section aria-label="Incident details" class="bg-raised-surface rounded-lg p-gutter-lg border border-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-beacon-white">Incident Summary</h2>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-amber-tint text-warning-amber font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">Critical · 94% AI</span>
+          </span>
+        </div>
+
+        <dl class="grid grid-cols-1 gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant">
+            <dt data-design-text-token="body-sm" class="font-body text-body-sm text-mist">Category</dt>
+            <dd data-design-text-token="label-md" class="font-label text-label-md text-beacon-white">Medical Emergency</dd>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant">
+            <dt data-design-text-token="body-sm" class="font-body text-body-sm text-mist">Coordinates</dt>
+            <dd data-design-text-token="label-md" class="font-label text-label-md text-beacon-white tabular-nums">12.9716° N, 77.5946° E (±4m)</dd>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+            <dt data-design-text-token="body-sm" class="font-body text-body-sm text-mist">Family Alerts</dt>
+            <dd data-design-text-token="label-md" class="font-label text-label-md text-safe-teal">3 contacts notified</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Key Actions -->
+      <section aria-label="Emergency actions" class="flex flex-col gap-gutter-sm">
+        <!-- COMPONENT: button-destructive -->
+        <a href="tel:112" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="w-full min-h-[48px] px-gutter-xl py-gutter-md rounded-full bg-rescue-red text-on-rescue-red font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-transform duration-state-change ease-state-change hover:opacity-95 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rescue-red">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg">Call 112 Directly</span>
+        </a>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button id="share-link-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[48px] px-gutter-md py-gutter-md rounded-full bg-elevated-sheet text-beacon-white border border-outline font-label text-label-md inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-raised-surface active:scale-95">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">share_location</span>
+            <span id="share-link-label" data-design-text-token="label-md">Share Link</span>
+          </button>
+
+          <button id="cancel-trigger-btn" type="button" class="min-h-[48px] px-gutter-md py-gutter-md rounded-full bg-raised-surface text-mist border border-outline-variant font-label text-label-md inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change hover:text-beacon-white active:scale-95">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+            <span data-design-text-token="label-md">Cancel Alert</span>
+          </button>
+        </div>
+
+        <!-- Inline Cancel Confirmation -->
+        <div id="cancel-confirm-box" hidden class="bg-elevated-sheet rounded-md p-gutter-md border border-outline flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-beacon-white">Cancel this SOS alert?</span>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="keep-alert-btn" type="button" class="min-h-[48px] px-gutter-md rounded-full bg-raised-surface text-beacon-white font-label text-label-sm">
+              <span data-design-text-token="label-sm">Keep Active</span>
+            </button>
+            <button id="confirm-cancel-btn" type="button" class="min-h-[48px] px-gutter-md rounded-full bg-rescue-red text-on-rescue-red font-label text-label-sm">
+              <span data-design-text-token="label-sm">Confirm</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Shell (verbatim parity with VictimHomeSos) -->
+    <nav aria-label="Primary navigation" class="bg-raised-surface border-t border-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-4 gap-gutter-xs">
+      <a href="#sos" aria-current="page" class="min-h-[52px] rounded-DEFAULT flex flex-col items-center justify-center gap-gutter-xs text-safe-teal">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emergency_share</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">SOS</span>
+      </a>
+      <a href="#map" class="min-h-[52px] rounded-DEFAULT flex flex-col items-center justify-center gap-gutter-xs text-mist hover:text-beacon-white">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">map</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Live Map</span>
+      </a>
+      <a href="#first-aid" class="min-h-[52px] rounded-DEFAULT flex flex-col items-center justify-center gap-gutter-xs text-mist hover:text-beacon-white">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">health_and_safety</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">First-Aid</span>
+      </a>
+      <a href="#family" class="min-h-[52px] rounded-DEFAULT flex flex-col items-center justify-center gap-gutter-xs text-mist hover:text-beacon-white">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Family</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var shareBtn = document.getElementById('share-link-btn');
+      var shareLabel = document.getElementById('share-link-label');
+      var cancelTrigger = document.getElementById('cancel-trigger-btn');
+      var cancelBox = document.getElementById('cancel-confirm-box');
+      var keepBtn = document.getElementById('keep-alert-btn');
+      var confirmCancelBtn = document.getElementById('confirm-cancel-btn');
+
+      shareBtn.addEventListener('click', function () {
+        shareLabel.textContent = 'Link Copied';
+        setTimeout(function () {
+          shareLabel.textContent = 'Share Link';
+        }, 2000);
+      });
+
+      cancelTrigger.addEventListener('click', function () {
+        cancelBox.hidden = false;
+      });
+
+      keepBtn.addEventListener('click', function () {
+        cancelBox.hidden = true;
+      });
+
+      confirmCancelBtn.addEventListener('click', function () {
+        cancelBox.hidden = true;
+        cancelTrigger.textContent = 'Alert Cancelled';
+        cancelTrigger.disabled = true;
+      });
+    })();
+  </script>
+
+
+</body></html>

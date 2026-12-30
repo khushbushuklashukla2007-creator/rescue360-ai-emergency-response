@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incoming Rescue Request — RESCUE360</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'night-navy': '#07142B',
+        'raised-surface': '#10233F',
+        'elevated-sheet': '#19325A',
+        'beacon-white': '#F7F9FC',
+        'mist': '#AFC0D9',
+        'rescue-red': '#FF3B47',
+        'on-rescue-red': '#07142B',
+        'rescue-red-tint': '#2E1428',
+        'safe-teal': '#27D3B5',
+        'on-safe-teal': '#07142B',
+        'safe-teal-tint': '#0D2F3B',
+        'warning-amber': '#FFB547',
+        'on-warning-amber': '#07142B',
+        'warning-amber-tint': '#2C261F',
+        'surface': '#07142B',
+        'on-surface': '#F7F9FC',
+        'surface-container': '#10233F',
+        'surface-container-high': '#19325A',
+        'on-surface-variant': '#AFC0D9',
+        'primary': '#27D3B5',
+        'on-primary': '#07142B',
+        'secondary': '#19325A',
+        'on-secondary': '#F7F9FC',
+        'error': '#FF3B47',
+        'on-error': '#07142B',
+        'success': '#27D3B5',
+        'on-success': '#07142B',
+        'warning': '#FFB547',
+        'on-warning': '#07142B',
+        'outline': '#2B4670',
+        'outline-variant': '#1B3154',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'title': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'body': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'label': ['"Atkinson Hyperlegible"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'beacon-hold': '1800ms',
+        'beacon-pulse': '1600ms',
+        'sheet-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'beacon-hold': '0ms',
+        'beacon-pulse': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'beacon-hold': 'linear',
+        'beacon-pulse': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes incomingPulse {
+      0% { transform: scale(0.9); opacity: 0.75; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+    .incoming-ring {
+      animation: incomingPulse 1.6s cubic-bezier(0.2, 0, 0, 1) infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .incoming-ring { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-night-navy text-beacon-white font-body antialiased selection:bg-safe-teal selection:text-on-safe-teal">
+  <div class="min-h-[884px] max-w-md mx-auto px-page-margin py-gutter-xl flex flex-col justify-between bg-night-navy" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Urgent Top Pill -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <span class="px-gutter-md py-gutter-xs rounded-full bg-rescue-red-tint text-beacon-white border border-outline font-label text-label-sm inline-flex items-center gap-gutter-xs">
+        <span class="w-2.5 h-2.5 rounded-full bg-rescue-red" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm">Incoming SOS · Critical</span>
+      </span>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-warning-amber tabular-nums">94% AI Match</span>
+    </header>
+
+    <!-- Focal Incoming Beacon -->
+    <main class="flex-1 flex flex-col items-center justify-center text-center gap-gutter-xl py-gutter-lg">
+      <div class="relative w-36 h-36 flex items-center justify-center">
+        <span class="absolute w-36 h-36 rounded-full border-2 border-rescue-red incoming-ring" aria-hidden="true"></span>
+        <span class="w-24 h-24 rounded-full bg-rescue-red text-on-rescue-red inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">emergency</span>
+        </span>
+      </div>
+
+      <div class="space-y-gutter-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-beacon-white">Medical Emergency</h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-mist">Incident #R360-8492 · MG Road, Bengaluru</p>
+      </div>
+
+      <!-- Key Telemetry Card -->
+      <section aria-label="Incident telemetry" class="w-full bg-elevated-sheet rounded-lg p-gutter-lg border border-outline grid grid-cols-2 gap-gutter-md text-left">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-mist block">Distance</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-beacon-white tabular-nums">1.4 km</span>
+        </div>
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-mist block">Est. Drive</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-safe-teal tabular-nums">4 min</span>
+        </div>
+        <div class="col-span-2 pt-gutter-sm border-t border-outline">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-mist block">Victim Coordinates</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-beacon-white tabular-nums">12.9716° N, 77.5946° E (GPS ±4m)</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Primary Decision Controls -->
+    <footer class="flex flex-col gap-gutter-sm">
+      <button type="button" class="w-full min-h-[56px] px-gutter-xl rounded-full bg-safe-teal text-on-safe-teal font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-transform duration-state-change active:scale-95">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-lg">Accept Rescue &amp; Navigate</span>
+      </button>
+
+      <button type="button" class="w-full min-h-[48px] px-gutter-xl rounded-full bg-raised-surface text-mist border border-outline-variant font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:text-beacon-white">
+        <span data-design-text-token="label-lg">Decline Request</span>
+      </button>
+    </footer>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency History — RESCUE360</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'night-navy': '#07142B',
+        'raised-surface': '#10233F',
+        'elevated-sheet': '#19325A',
+        'beacon-white': '#F7F9FC',
+        'mist': '#AFC0D9',
+        'rescue-red': '#FF3B47',
+        'on-rescue-red': '#07142B',
+        'rescue-red-tint': '#2E1428',
+        'safe-teal': '#27D3B5',
+        'on-safe-teal': '#07142B',
+        'safe-teal-tint': '#0D2F3B',
+        'warning-amber': '#FFB547',
+        'on-warning-amber': '#07142B',
+        'warning-amber-tint': '#2C261F',
+        'surface': '#07142B',
+        'on-surface': '#F7F9FC',
+        'surface-container': '#10233F',
+        'surface-container-high': '#19325A',
+        'on-surface-variant': '#AFC0D9',
+        'primary': '#27D3B5',
+        'on-primary': '#07142B',
+        'secondary': '#19325A',
+        'on-secondary': '#F7F9FC',
+        'error': '#FF3B47',
+        'on-error': '#07142B',
+        'success': '#27D3B5',
+        'on-success': '#07142B',
+        'warning': '#FFB547',
+        'on-warning': '#07142B',
+        'outline': '#2B4670',
+        'outline-variant': '#1B3154',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'title': ['"Barlow Semi Condensed"', 'sans-serif'],
+        'body': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'label': ['"Atkinson Hyperlegible"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'beacon-hold': '1800ms',
+        'beacon-pulse': '1600ms',
+        'sheet-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'beacon-hold': '0ms',
+        'beacon-pulse': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'beacon-hold': 'linear',
+        'beacon-pulse': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-night-navy text-beacon-white font-body antialiased selection:bg-safe-teal selection:text-on-safe-teal">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col justify-between bg-night-navy" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center gap-gutter-sm border-b border-outline-variant">
+      <a href="#sos" aria-label="Back to SOS Beacon" class="w-12 h-12 rounded-full bg-raised-surface text-beacon-white border border-outline-variant inline-flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-beacon-white">Emergency History</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-mist">Past alerts, response times, and audit records</p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Filter Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="tablist" aria-label="Filter emergency history">
+        <button type="button" data-filter="all" class="hist-filter min-h-[48px] px-gutter-lg rounded-full bg-elevated-sheet text-beacon-white border border-safe-teal font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">All (3)</span>
+        </button>
+        <button type="button" data-filter="active" class="hist-filter min-h-[48px] px-gutter-lg rounded-full bg-raised-surface text-mist border border-outline-variant font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">Active</span>
+        </button>
+        <button type="button" data-filter="resolved" class="hist-filter min-h-[48px] px-gutter-lg rounded-full bg-raised-surface text-mist border border-outline-variant font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">Resolved</span>
+        </button>
+        <button type="button" data-filter="cancelled" class="hist-filter min-h-[48px] px-gutter-lg rounded-full bg-raised-surface text-mist border border-outline-variant font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">Cancelled</span>
+        </button>
+      </div>
+
+      <!-- History Cards -->
+      <div class="flex flex-col gap-gutter-md">
+        <!-- Active Incident -->
+        <article data-status="active" class="hist-card bg-elevated-sheet rounded-lg p-gutter-lg border border-outline flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-mist tabular-nums">#R360-8492 · Today, 20:49</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-rescue-red-tint text-beacon-white font-label text-label-sm">
+              <span data-design-text-token="label-sm">Active</span>
+            </span>
+          </header>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-beacon-white">Medical Emergency</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-mist">Unit KA-04 (Dr. Vikram Nair) · En route (4 min ETA)</p>
+        </article>
+
+        <!-- Resolved Incident -->
+        <article data-status="resolved" class="hist-card bg-raised-surface rounded-lg p-gutter-lg border border-outline-variant flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-mist tabular-nums">#R360-8104 · 14 Dec, 17:12</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-safe-teal-tint text-safe-teal font-label text-label-sm">
+              <span data-design-text-token="label-sm">Resolved</span>
+            </span>
+          </header>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-beacon-white">Road Accident</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-mist">Unit KA-09 · Arrived in 6 min · Indiranagar</p>
+        </article>
+
+        <!-- Cancelled Incident -->
+        <article data-status="cancelled" class="hist-card bg-raised-surface rounded-lg p-gutter-lg border border-outline-variant flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-mist tabular-nums">#R360-7821 · 02 Nov, 09:34</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-amber-tint text-warning-amber font-label text-label-sm">
+              <span data-design-text-token="label-sm">Cancelled</span>
+            </span>
+          </header>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-beacon-white">Personal Safety</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-mist">Cancelled by user within 18 seconds · No dispatch</p>
+        </article>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Shell (verbatim parity) -->
+    <nav aria-label="Primary navigation" class="bg-raised-surface border-t border-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-4 gap-gutter-xs">
+      <a href="#sos" aria-current="page" class="min-h-[52px] rounded-DEFAULT flex flex-col items-center justify-center gap-gutter-xs text-safe-teal">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emergency_share</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">SOS</span>
+      </a>
+      <a href="#map" class="min-h-[52px] rounded-DEFAULT flex flex-col items-center justify-center gap-gutter-xs text-mist hover:text-beacon-white">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">map</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Live Map</span>
+      </a>
+      <a href="#first-aid" class="min-h-[52px] rounded-DEFAULT flex flex-col items-center justify-center gap-gutter-xs text-mist hover:text-beacon-white">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">health_and_safety</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">First-Aid</span>
+      </a>
+      <a href="#family" class="min-h-[52px] rounded-DEFAULT flex flex-col items-center justify-center gap-gutter-xs text-mist hover:text-beacon-white">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Family</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var filters = document.querySelectorAll('.hist-filter');
+      var cards = document.querySelectorAll('.hist-card');
+      filters.forEach(function (f) {
+        f.addEventListener('click', function () {
+          var target = f.getAttribute('data-filter');
+          filters.forEach(function (btn) {
+            btn.classList.remove('bg-elevated-sheet', 'text-beacon-white', 'border-safe-teal');
+            btn.classList.add('bg-raised-surface', 'text-mist', 'border-outline-variant');
+          });
+          f.classList.remove('bg-raised-surface', 'text-mist', 'border-outline-variant');
+          f.classList.add('bg-elevated-sheet', 'text-beacon-white', 'border-safe-teal');
+          cards.forEach(function (card) {
+            card.hidden = target !== 'all' && card.getAttribute('data-status') !== target;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
