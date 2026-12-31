@@ -92,7 +92,7 @@ class _ResponderHomeScreenState extends State<ResponderHomeScreen> {
             ),
             subtitle: const Text('Verified responders receive nearby SOS alerts'),
             value: _available,
-            activeThumbColor: BeaconTheme.safeTeal,
+            activeColor: BeaconTheme.safeTeal,
             onChanged: _toggleAvailability,
           ),
         ),

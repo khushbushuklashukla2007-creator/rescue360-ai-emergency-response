@@ -42,7 +42,7 @@ class Rescue360AdminApp extends StatelessWidget {
           onPrimary: BeaconColors.nightNavy,
           onSurface: BeaconColors.beaconWhite,
         ),
-        cardTheme: CardThemeData(
+        cardTheme: CardTheme(
           color: BeaconColors.raisedSurface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),

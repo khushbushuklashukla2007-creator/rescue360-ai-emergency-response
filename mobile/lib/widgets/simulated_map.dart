@@ -68,7 +68,7 @@ class _SimulatedMapWidgetState extends State<SimulatedMapWidget> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
-                      color: BeaconTheme.nightNavy.withValues(alpha: 0.85),
+                      color: BeaconTheme.nightNavy.withOpacity(0.85),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: BeaconTheme.outline),
                     ),
@@ -91,9 +91,9 @@ class _SimulatedMapWidgetState extends State<SimulatedMapWidget> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     decoration: BoxDecoration(
-                      color: BeaconTheme.nightNavy.withValues(alpha: 0.88),
+                      color: BeaconTheme.nightNavy.withOpacity(0.88),
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: BeaconTheme.safeTeal.withValues(alpha: 0.5)),
+                      border: Border.all(color: BeaconTheme.safeTeal.withOpacity(0.5)),
                     ),
                     child: Text(
                       '$distanceKm km · ETA ~$etaMin min',
@@ -165,7 +165,7 @@ class _MapGridPainter extends CustomPainter {
 
     // Route line
     final routePaint = Paint()
-      ..color = BeaconTheme.safeTeal.withValues(alpha: 0.7)
+      ..color = BeaconTheme.safeTeal.withOpacity(0.7)
       ..strokeWidth = 3
       ..strokeCap = StrokeCap.round;
     canvas.drawLine(start, end, routePaint);
@@ -174,7 +174,7 @@ class _MapGridPainter extends CustomPainter {
     canvas.drawCircle(
       end,
       20,
-      Paint()..color = BeaconTheme.rescueRed.withValues(alpha: 0.22),
+      Paint()..color = BeaconTheme.rescueRed.withOpacity(0.22),
     );
     canvas.drawCircle(end, 8, Paint()..color = BeaconTheme.rescueRed);
     canvas.drawCircle(end, 3, Paint()..color = Colors.white);
@@ -183,7 +183,7 @@ class _MapGridPainter extends CustomPainter {
     canvas.drawCircle(
       current,
       14,
-      Paint()..color = BeaconTheme.safeTeal.withValues(alpha: 0.28),
+      Paint()..color = BeaconTheme.safeTeal.withOpacity(0.28),
     );
     canvas.drawCircle(current, 7, Paint()..color = BeaconTheme.safeTeal);
     canvas.drawCircle(current, 2.5, Paint()..color = BeaconTheme.nightNavy);
