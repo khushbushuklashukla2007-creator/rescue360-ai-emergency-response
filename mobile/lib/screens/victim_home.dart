@@ -182,9 +182,9 @@ class _VictimHomeScreenState extends State<VictimHomeScreen> {
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  _ring(240, BeaconTheme.rescueRed.withValues(alpha: 0.16)),
-                  _ring(200, BeaconTheme.rescueRed.withValues(alpha: 0.28)),
-                  _ring(168, BeaconTheme.rescueRed.withValues(alpha: 0.42)),
+                  _ring(240, BeaconTheme.rescueRed.withOpacity(0.16)),
+                  _ring(200, BeaconTheme.rescueRed.withOpacity(0.28)),
+                  _ring(168, BeaconTheme.rescueRed.withOpacity(0.42)),
                   SizedBox(
                     width: 222,
                     height: 222,

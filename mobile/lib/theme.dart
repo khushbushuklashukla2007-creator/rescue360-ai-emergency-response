@@ -25,7 +25,7 @@ class BeaconTheme {
         onPrimary: nightNavy,
         onSurface: beaconWhite,
       ),
-      cardTheme: CardThemeData(
+      cardTheme: CardTheme(
         color: raisedSurface,
         elevation: 0,
         shape: RoundedRectangleBorder(
